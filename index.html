@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS-HANDSON</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #007BFF, #00C6FF);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .task {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s;
+    }
+
+    .task:hover {
+      transform: scale(1.02);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 2rem;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    h3 {
+      margin-top: 0;
+      color: #ffea00;
+    }
+
+    input {
+      padding: 8px;
+      width: calc(100% - 20px);
+      border: none;
+      border-radius: 8px;
+      margin: 8px 0;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      background: #ffea00;
+      color: #333;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ffb400;
+      transform: scale(1.05);
+    }
+
+    p {
+      margin-top: 10px;
+      font-size: 1.1rem;
+      color: #fff;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>JS-HANDSON (If-Else Statements)</h2>
+
+    <div class="task">
+      <h3>Task 1: Check Divisibility by 6 and 9</h3>
+      <input type="number" id="number1" placeholder="Enter a number">
+      <button onclick="checkDivisibility()">Check</button>
+      <p id="result1"></p>
+    </div>
+
+    <div class="task">
+      <h3>Task 2: Check Voting Eligibility</h3>
+      <input type="number" id="age" placeholder="Enter age">
+      <button onclick="checkVotingEligibility()">Check</button>
+      <p id="result2"></p>
+    </div>
+
+    <div class="task">
+      <h3>Task 3: Compare Two Numbers</h3>
+      <input type="number" id="x" placeholder="Enter X">
+      <input type="number" id="y" placeholder="Enter Y">
+      <button onclick="compareNumbers()">Compare</button>
+      <p id="result3"></p>
+    </div>
+
+    <div class="task">
+      <h3>Task 4: Determine Grade</h3>
+      <input type="number" id="marks" placeholder="Enter marks out of 50">
+      <button onclick="determineGrade()">Check Grade</button>
+      <p id="result4"></p>
+    </div>
+
+    <div class="task">
+      <h3>Task 5: Find Value from Table</h3>
+      <input type="text" id="character" placeholder="Enter character (P, Z, E, D)">
+      <button onclick="findValue()">Find Value</button>
+      <p id="result5"></p>
+    </div>
+
+    <div class="task">
+      <h3>Task 6: Find Largest Number</h3>
+      <input type="number" id="num1" placeholder="Enter number 1">
+      <input type="number" id="num2" placeholder="Enter number 2">
+      <input type="number" id="num3" placeholder="Enter number 3">
+      <button onclick="findLargest()">Find Largest</button>
+      <p id="result6"></p>
+    </div>
+
+    <div class="task">
+      <h3>Task 7: Find Second Smallest Number</h3>
+      <input type="number" id="x1" placeholder="Enter X">
+      <input type="number" id="y1" placeholder="Enter Y">
+      <input type="number" id="z1" placeholder="Enter Z">
+      <button onclick="findSecondSmallest()">Find Second Smallest</button>
+      <p id="result7"></p>
+    </div>
+
+    <div class="task">
+      <h3>Task 8: Check Triangle Type</h3>
+      <input type="number" id="angle1" placeholder="Enter angle 1">
+      <input type="number" id="angle2" placeholder="Enter angle 2">
+      <input type="number" id="angle3" placeholder="Enter angle 3">
+      <button onclick="checkTriangleType()">Check</button>
+      <p id="result8"></p>
+    </div>
+
+    <h2>JS-HANDSON (Iteration Statements)</h2>
+
+    <div class="task">
+      <h3>Task 1: Count Digits</h3>
+      <input type="number" id="numberCount" placeholder="Enter a number">
+      <button onclick="countDigits()">Count Digits</button>
+      <p id="resultCount"></p>
+    </div>
+
+    <div class="task">
+      <h3>Task 2: Count Occurrences of 5</h3>
+      <input type="number" id="number5" placeholder="Enter a number">
+      <button onclick="countFives()">Count 5s</button>
+      <p id="result5s"></p>
+    </div>
+
+    <div class="task">
+      <h3>Task 3: Sum of Even Numbers</h3>
+      <input type="number" id="numberEven" placeholder="Enter N">
+      <button onclick="sumEvenNumbers()">Sum Even Numbers</button>
+      <p id="resultEven"></p>
+    </div>
+
+    <div class="task">
+      <h3>Task 4: Sum of Digits</h3>
+      <input type="number" id="numberSum" placeholder="Enter a number">
+      <button onclick="sumDigits()">Sum Digits</button>
+      <p id="resultSum"></p>
+    </div>
+
+    <div class="task">
+      <h3>Task 5: Print Pattern</h3>
+      <input type="number" id="lines" placeholder="Enter number of lines">
+      <button onclick="printPattern()">Print Pattern</button>
+      <p id="resultPattern"></p>
+    </div>
+
+    <div class="task">
+      <h3>Task 6: Check Prime Number</h3>
+      <input type="number" id="primeNumber" placeholder="Enter a number">
+      <button onclick="checkPrime()">Check Prime</button>
+      <p id="resultPrime"></p>
+    </div>
+    
+    <div class="task">
+      <h3>Task 7: Print Numbers from 1 to N</h3>
+      <input type="number" id="numberN" placeholder="Enter N">
+      <button onclick="printNumbers()">Print Numbers</button>
+      <p id="resultNumbers"></p>
+    </div>
+
+    <div class="task">
+      <h3>Task 8: Print Table</h3>
+      <input type="number" id="numberTable" placeholder="Enter a number">
+      <button onclick="printTable()">Print Table</button>
+      <p id="resultTable"></p>
+    </div>
+  </div>
+
+  <script>
+    
+    function checkDivisibility() {
+      const number = parseInt(document.getElementById('number1').value);
+      const result = document.getElementById('result1');
+      if (number % 6 === 0 && number % 9 === 0) {
+        result.textContent = `${number} is divisible by both 6 and 9.`;
+      } else {
+        result.textContent = `${number} is not divisible by both 6 and 9.`;
+      }
+    }
+
+    function checkVotingEligibility() {
+      const age = parseInt(document.getElementById('age').value);
+      const result = document.getElementById('result2');
+      if (age >= 18) {
+        result.textContent = `You are eligible to vote.`;
+      } else {
+        result.textContent = `You are not eligible to vote.`;
+      }
+    }
+
+    function compareNumbers() {
+      const x = parseInt(document.getElementById('x').value);
+      const y = parseInt(document.getElementById('y').value);
+      const result = document.getElementById('result3');
+      if (x < y) {
+        result.textContent = `${x} is smaller than ${y}.`;
+      } else if (x > y) {
+        result.textContent = `${x} is greater than ${y}.`;
+      } else {
+        result.textContent = `${x} is equal to ${y}.`;
+      }
+    }
+    
+    function determineGrade() {
+      const marks = parseInt(document.getElementById('marks').value);
+      const result = document.getElementById('result4');
+      let grade;
+      if (marks <= 10) {
+        grade = 'E';
+      } else if (marks <= 20) {
+        grade = 'D';
+      } else if (marks <= 30) {
+        grade = 'C';
+      } else if (marks <= 40) {
+        grade = 'B';
+      } else if (marks <= 50) {
+        grade = 'A';
+      } else {
+        grade = 'Invalid marks';
+      }
+      result.textContent = `Grade: ${grade}`;
+    }
+
+    function findValue() {
+      const character = document.getElementById('character').value.toLowerCase();
+      const result = document.getElementById('result5');
+      const table = {
+        'p': 'PrepBytes',
+        'z': 'Zenith',
+        'e': 'Expert Coder',
+        'd': 'Data Structure'
+      };
+      result.textContent = table[character] || 'Character not found';
+    }
+    
+    function findLargest() {
+      const num1 = parseInt(document.getElementById('num1').value);
+      const num2 = parseInt(document.getElementById('num2').value);
+      const num3 = parseInt(document.getElementById('num3').value);
+      const result = document.getElementById('result6');
+      if (num1 === num2 && num2 === num3) {
+        result.textContent = `All numbers are the same.`;
+      } else {
+        result.textContent = `Largest number is ${Math.max(num1, num2, num3)}.`;
+      }
+    }
+    
+    function findSecondSmallest() {
+      const x = parseInt(document.getElementById('x1').value);
+      const y = parseInt(document.getElementById('y1').value);
+      const z = parseInt(document.getElementById('z1').value);
+      const result = document.getElementById('result7');
+      const numbers = [x, y, z];
+      numbers.sort((a, b) => a - b);
+      result.textContent = `Second smallest number is ${numbers[1]}.`;
+    }
+
+   
+    function checkTriangleType() {
+      const angle1 = parseInt(document.getElementById('angle1').value);
+      const angle2 = parseInt(document.getElementById('angle2').value);
+      const angle3 = parseInt(document.getElementById('angle3').value);
+      const result = document.getElementById('result8');
+      if (angle1 + angle2 + angle3 !== 180) {
+        result.textContent = `Angles do not form a triangle.`;
+      } else if (angle1 > 90 || angle2 > 90 || angle3 > 90) {
+        result.textContent = `Triangle is obtuse.`;
+      } else if (angle1 === 90 || angle2 === 90 || angle3 === 90) {
+        result.textContent = `Triangle is right-angled.`;
+      } else {
+        result.textContent = `Triangle is acute.`;
+      }
+    }
+
+    
+    function countDigits() {
+      const number = Math.abs(parseInt(document.getElementById('numberCount').value)).toString();
+      const result = document.getElementById('resultCount');
+      result.textContent = `Number of digits: ${number.length}`;
+    }
+    
+    function countFives() {
+      const number = Math.abs(parseInt(document.getElementById('number5').value)).toString();
+      const result = document.getElementById('result5s');
+      let count = 0;
+      for (let i = 0; i < number.length; i++) {
+        if (number[i] === '5') {
+          count++;
+        }
+      }
+      result.textContent = `Number of 5s: ${count}`;
+    }
+
+    function sumEvenNumbers() {
+      const n = parseInt(document.getElementById('numberEven').value);
+      const result = document.getElementById('resultEven');
+      let sum = 0;
+      for (let i = 1; i <= n; i++) {
+        if (i % 2 === 0) {
+          sum += i;
+        }
+      }
+      result.textContent = `Sum of even numbers up to ${n}: ${sum}`;
+    }
+    
+    function sumDigits() {
+      const number = Math.abs(parseInt(document.getElementById('numberSum').value)).toString();
+      const result = document.getElementById('resultSum');
+      let sum = 0;
+      for (let i = 0; i < number.length; i++) {
+        sum += parseInt(number[i]);
+      }
+      result.textContent = `Sum of digits: ${sum}`;
+    }
+
+    function printPattern() {
+      const lines = parseInt(document.getElementById('lines').value);
+      const result = document.getElementById('resultPattern');
+      let pattern = '';
+      for (let i = 1; i <= lines; i++) {
+        for (let j = 0; j < i; j++) {
+          pattern += '* ';
+        }
+        pattern += '\n';
+      }
+      result.textContent = pattern;
+    }
+
+   
+    function checkPrime() {
+      const number = parseInt(document.getElementById('primeNumber').value);
+      const result = document.getElementById('resultPrime');
+      if (number <= 1) {
+        result.textContent = `${number} is not a prime number.`;
+        return;
+      }
+      for (let i = 2; i <= Math.sqrt(number); i++) {
+        if (number % i === 0) {
+          result.textContent = `${number} is not a prime number.`;
+          return;
+        }
+      }
+      result.textContent = `${number} is a prime number.`;
+    }
+
+   
+    function printNumbers() {
+      const n = parseInt(document.getElementById('numberN').value);
+      const result = document.getElementById('resultNumbers');
+      let numbers = '';
+      for (let i = 1; i <= n; i++) {
+        numbers += `${i} `;
+      }
+      result.textContent = numbers;
+    }
+
+   
+    function printTable() {
+      const number = parseInt(document.getElementById('numberTable').value);
+      const result = document.getElementById('resultTable');
+      let table = '';
+      for (let i = 1; i <= 10; i++) {
+        table += `${number} x ${i} = ${number * i}\n`;
+      }
+      result.textContent = table;
+    }
+  </script>
+</body>
+</html>
